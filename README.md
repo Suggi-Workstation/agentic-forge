@@ -96,8 +96,17 @@ interpretations as hypotheses rather than established facts.
 
 `JOURNAL.md` is intentionally absent. The logbook is the chronology.
 
+## Tooling and Directory Layout
+
+- `forge/`: stage directories listed above plus `protocol.md`.
+- `governance/`: Forge artifact templates.
+- `logbook/`: append-only `progress.log`, `errors.log`, and `archive/`.
+- `forge-index/`: hybrid search tooling (indexer, query CLI, eval harness).
+- `scripts/` and `tests/`: maintenance hooks, ASCII sanitizer, ID validator, and Forge tests.
+
 ## Boundaries
 
+- This repository is public; never commit secrets or personal/private information.
 - Write only inside this repository.
 - Brain and web sources are read-only evidence.
 - Never write to agentic-brain or investing-hub from a Forge procedure.
@@ -106,4 +115,4 @@ interpretations as hypotheses rather than established facts.
 - ASCII only. All connected artifacts share `pipeline: <idea r01 id>`;
   lean metadata and explicit links preserve immutable provenance.
 
-Full workflow: `forge/protocol.md`.
+Full workflow: `forge/protocol.md`. New guests: start at [terminal](https://github.com/Suggi-Workstation/terminal).
