@@ -1,4 +1,4 @@
-version: '4.2'
+version: '4.3'
 status: provisional-agent-curated
 description: Proposal-ending Forge workflow, template and pipeline-artifact retrieval benchmark.
 queries:
@@ -27,8 +27,7 @@ queries:
   - LEARNINGS.md
   domain: control
 - qid: f007
-  question: At what times would the two Forge loops run once scheduling is enabled, and does that timing
-    guarantee they never overlap?
+  question: Which forge skills belong to the research loop versus the evaluation loop, and at what times of each hour does each loop run?
   gold_files:
   - README.md
   domain: documentation
