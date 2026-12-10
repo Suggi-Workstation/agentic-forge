@@ -1,0 +1,443 @@
+<!-- progress.log -- append-only Forge stage events.
+     Every event is a multiline ENT block. Counters are sequential per file.
+     See logbook/protocol.md. -->
+
+## [ENT-001] | 2026-09-30 08:39 UTC | Analyst | research | ref: forge/ideas/bounded-index-freshness-recheck-r01.md | see: 20260930T083956Z
+Pipeline: 20260930T083956Z
+Stage: ideate. Result: PASS.
+Artifact: 20260930T083956Z.
+Origin: Direct Path A; target is the VPS repository-query freshness procedure.
+Findings: Three historical query-gate STALE events justify a bounded reconstruction; current skills halt immediately while the watcher converges each minute.
+Limit: Exact event durations and later OK results are not fully preserved in the summaries; research must reconstruct them and keep every nontransient case fail-closed.
+Next: research.
+
+## [ENT-002] | 2026-09-30 09:16 UTC | Researcher | research | ref: forge/research/bounded-index-freshness-recheck-r01.md | see: 20260930T091629Z
+Pipeline: 20260930T083956Z
+Stage: research. Result: PASS.
+Artifact: 20260930T091629Z.
+Findings: Two exact Forge HEAD-lag sequences reached literal OK after one natural watcher cycle in 60.7 and 74.1 seconds; a 14-case policy replay kept every declared negative fail-closed.
+Limit: The two recoveries share one system and operating period, the 90-second ceiling was selected after event reconstruction, and the Brain live-corpus event lacks a preserved second check.
+Next: evaluate the exact HEAD-lag trigger, bounded ceiling, and incremental value over immediate HALT.
+
+## [ENT-003] | 2026-09-30 09:45 UTC | Analyst | review | ref: forge/evaluations/bounded-index-freshness-recheck-evaluation-r01.md | see: 20260930T094521Z
+Pipeline: 20260930T083956Z
+Stage: evaluate. Result: PASS.
+Artifact: 20260930T094521Z.
+Verdict: REVISE; corrective cycle 1 of 2.
+Findings: Two literal HEAD-lag recoveries reproduced, but the replay waits on every STALE subtype and its runnable bytes are not durably preserved.
+Limit: The two recoveries share one system, and the post-event 90-second ceiling is not prospectively validated.
+Learning: Unchanged; existing package-preservation and claimed-result-contract lessons cover both blockers.
+Next: research an exact HEAD-lag-only, immediate-HALT, durably reproducible classifier.
+
+## [ENT-004] | 2026-09-30 10:26 UTC | Researcher | research | ref: forge/research/bounded-index-freshness-recheck-r02.md | see: 20260930T101043Z
+Pipeline: 20260930T083956Z
+Stage: research. Result: PASS.
+Artifact: 20260930T101043Z.
+Findings: A complete embedded 22-case package lets only exact HEAD-lag text wait; both observed positives query after recheck and every noneligible initial status halts without waiting or a second command.
+Limit: The 90-second ceiling remains post-event, the positives share one system, and shell-level snapshot and waiting integration remain untested.
+Next: evaluate the corrected trigger boundary and independently rerun the preserved package; corrective cycle 1 of 2 remains used.
+
+## [ENT-005] | 2026-09-30 10:44 UTC | Analyst | review | ref: forge/evaluations/bounded-index-freshness-recheck-evaluation-r02.md | see: 20260930T103940Z
+Pipeline: 20260930T083956Z
+Stage: evaluate. Result: PASS.
+Artifact: 20260930T103940Z.
+Verdict: ADVANCE; next stage propose; corrective cycle 1 of 2 remains used.
+Findings: Exact extracted bytes and two independent runs reproduced all 22 expectations; only exact HEAD lag waits and reaches a second check.
+Limit: The positives share one system, the 90-second ceiling is post-event, and shell-level waiting and snapshot integration remain untested.
+Learning: Raised the claimed-result-contract lesson to high after this later pipeline demonstrated independently checkable application.
+Next: propose a bounded exact-HEAD-lag recheck with shell-level acceptance tests and no implementation authority.
+
+## [ENT-006] | 2026-09-30 11:15 UTC | Researcher | research | ref: forge/proposals/bounded-index-freshness-recheck-r02.md | see: 20260930T110901Z
+Pipeline: 20260930T083956Z
+Stage: propose. Result: PASS.
+Artifact: 20260930T110901Z.
+Decision: Propose one exact-HEAD-lag-only wait and recheck in the Brain and Forge VPS query skills; implementation remains separately authorized.
+Findings: The blueprint preserves the literal-OK gate, snapshots HEAD and worktree state, permits one bounded wait and second command, and defines shell-level fail-closed tests.
+Limit: The 90-second ceiling is post-event, both positives share one system, and the specified shell integration has not been implemented or tested.
+Next: final-review the exact trigger, acceptance matrix, rollback, and no-implementation boundary.
+
+## [ENT-007] | 2026-09-30 11:38 UTC | Analyst | review | ref: forge/final-reviews/bounded-index-freshness-recheck-review-r02.md | see: 20260930T113819Z
+Pipeline: 20260930T083956Z
+Stage: final-review. Result: PASS.
+Artifact: 20260930T113819Z.
+Verdict: READY; next stage discover; corrective cycle 1 of 2 remains used.
+Findings: The exact trigger preserves the literal-OK gate, the shell matrix covers material action boundaries, and rollback restores immediate HALT.
+Limit: Shell integration remains unexecuted, both positives share one system, and the 90-second ceiling is post-event.
+Learning: Unchanged; existing package-preservation and claimed-result-contract lessons cover the method.
+Next: discover the exact r02 proposal without adding scope, evidence, approval, or implementation authority.
+
+## [ENT-008] | 2026-09-30 12:02 UTC | Researcher | research | ref: forge/discoveries/bounded-index-freshness-recheck-r02.md | see: 20260930T120257Z
+Pipeline: 20260930T083956Z
+Stage: discover. Result: PASS.
+Artifact: 20260930T120257Z.
+Decision: Request human review of the exact bounded HEAD-lag freshness-recheck discovery.
+Findings: The discovery preserves the exact trigger, literal-OK and unchanged-state gates, complete shell acceptance scope, direct rollback, and separate-authorization boundary.
+Limit: Shell integration remains unexecuted, both positives share one system, the 90-second ceiling is post-event, net benefit is unmeasured, and atomic exclusion is not claimed.
+Next: human-review; approve, request changes, defer, or reject the discovery without treating READY as implementation authority.
+
+## [ENT-009] | 2026-09-30 12:40 UTC | Analyst | research | ref: forge/ideas/forge-history-duplicate-receipt-r01.md | see: 20260930T124036Z
+Pipeline: 20260930T124036Z
+Stage: ideate. Result: PASS.
+Artifact: 20260930T124036Z.
+Origin: Direct Path A; target is the Forge ideation prior-work check after repository resets.
+Findings: The live tree contains 1 root idea and 8 artifact Markdown paths, while reachable Git history contains 5 roots and 39 unique artifact paths.
+Limit: Reachable refs are not archival completeness, and the receipt's semantic recall, disposition accuracy, review cost, and decision value remain untested.
+Next: research the current-tree baseline against one bounded read-only reachable-history receipt.
+
+## [ENT-010] | 2026-09-30 13:36 UTC | Researcher | research | ref: forge/research/forge-history-duplicate-receipt-r01.md | see: 20260930T132200Z
+Pipeline: 20260930T124036Z
+Stage: research. Result: PASS.
+Artifact: 20260930T132200Z.
+Findings: The verified receipt recovered 5 roots, 39 reachable paths, and 34 logical artifact IDs; it exposed one missing candidate and one omitted closure without a cross-pipeline merge.
+Limit: The historical index snapshot was unavailable, reachability is not archival completeness, five renamed paths required ID deduplication, and ten bodies were needed for exact decisions.
+Next: evaluate decision value, false-completeness limits, path noise, and review cost.
+
+## [ENT-011] | 2026-09-30 14:41 UTC | Analyst | review | ref: forge/evaluations/forge-history-duplicate-receipt-evaluation-r01.md | see: 20260930T144144Z
+Pipeline: 20260930T124036Z
+Stage: evaluate. Result: PASS.
+Artifact: 20260930T144144Z.
+Verdict: ADVANCE; next stage propose; 0 of 2 corrective cycles used.
+Findings: Exact instrument bytes and an independent traversal reproduced 5 roots, 39 reachable paths, 34 logical IDs, 5 alias groups, zero cross-pipeline conflicts, and two bounded decision changes.
+Limit: The historical index snapshot and review timing are unavailable; the sample is five pipelines in one history, and ref reachability is not archival completeness.
+Learning: Added a low-confidence lesson to separate stable historical artifact identity from path, commit, and blob provenance.
+Next: propose a scratch-only root-first receipt with explicit reachability, identity, body-read, cost, overflow, and rollback limits.
+
+## [ENT-012] | 2026-09-30 15:14 UTC | Researcher | research | ref: forge/proposals/forge-history-duplicate-receipt-r01.md | see: 20260930T150618Z
+Pipeline: 20260930T124036Z
+Stage: propose. Result: PASS.
+Artifact: 20260930T150618Z.
+Decision: Propose one bounded reachable-history receipt in the Forge ideation skill; implementation remains separately authorized.
+Findings: The blueprint freezes one HEAD, preserves path/commit/blob provenance, groups pipeline plus artifact ID, keeps complete receipts in scratch, and blocks judgments on ambiguity or finite-budget overflow.
+Limit: The sample is five pipelines in one history, review time is unmeasured, the root-first display is untested, and the proposed ceilings are design assumptions.
+Next: final-review the exact one-file scope, fail-closed receipt, executable acceptance package, costs, and direct rollback.
+
+## [ENT-013] | 2026-09-30 15:48 UTC | Analyst | review | ref: forge/final-reviews/forge-history-duplicate-receipt-review-r01.md | see: 20260930T154349Z
+Pipeline: 20260930T124036Z
+Stage: final-review. Result: PASS.
+Artifact: 20260930T154349Z.
+Verdict: REVISE; next stage propose; corrective cycle 1 of 2.
+Findings: Independent checks reproduced the frozen corpus and decisions, but the normative sequence emits a blob before its size gate and does not enforce the 60-second ceiling on a running command.
+Limit: The root-first display and synthetic package remain unexecuted; the sample is one repository history and the proposed ceilings remain design assumptions.
+Learning: Strengthened the claimed-result-contract lesson to require pre-consumption size and deadline gates plus prohibited-invocation checks.
+Next: propose pre-body object-size checks, per-command remaining-deadline enforcement, and exact oversize and timeout invocation fixtures.
+
+## [ENT-014] | 2026-09-30 16:09 UTC | Researcher | research | ref: forge/proposals/forge-history-duplicate-receipt-r02.md | see: 20260930T160909Z
+Pipeline: 20260930T124036Z
+Stage: propose. Result: PASS.
+Artifact: 20260930T160909Z.
+Decision: Revise the reachable-history receipt with pre-body byte gates and one remaining monotonic deadline for every receipt command.
+Findings: Information-only object preflight, actual emitted-byte accounting, alias and reread rules, and trace-derived timeout predicates answer both r01 blockers.
+Limit: The driver, root-first display, and fixture package remain unexecuted; process creation has a documented timeout caveat and the ceilings remain design assumptions.
+Next: final-review the r02 operation order, counters, deadline enforcement, preserved scope, and no-implementation boundary.
+
+## [ENT-015] | 2026-09-30 16:56 UTC | Analyst | review | ref: forge/final-reviews/forge-history-duplicate-receipt-review-r02.md | see: 20260930T165635Z
+Pipeline: 20260930T124036Z
+Stage: final-review. Result: PASS.
+Artifact: 20260930T165635Z.
+Verdict: REVISE; next stage propose; corrective cycle 2 of 2.
+Findings: R02 separates metadata from bodies and propagates child timeouts, but actual output can cross the byte ceiling, in-process work can cross the deadline, command-only traces omit oracle-relevant calls, and partial clones can lazy-fetch.
+Limit: The driver, root-first display, and fixture package remain unexecuted; the sample is one repository history and the ordinary correction budget is exhausted.
+Learning: Unchanged; the same-pipeline resource and trace gaps are covered by the claimed-result-contract lesson, and the partial-clone case does not yet justify a separate transferable lesson.
+Next: propose sink-level output enforcement, whole-driver deadline gates, observable in-process events, and partial-clone fail-closed handling while preserving scope.
+
+## [ENT-016] | 2026-09-30 17:38 UTC | Analyst | review | ref: forge/ideas/forge-proposal-claim-verification-map-r01.md | see: 20260930T173859Z
+Pipeline: 20260930T173859Z
+Stage: ideate. Result: PASS.
+Artifact: 20260930T173859Z.
+Origin: Direct Path A; target is the Forge proposal template and propose procedure.
+Findings: One pipeline used two proposal revisions and both corrective cycles while leaving six material claim-to-verification blockers; another pipeline supplies a READY positive control.
+Limit: The cases are retrospective, the negative revisions share one pipeline, and the map's incremental detection, reproducibility, and author cost are unmeasured.
+Next: research one compact claim-to-verification map against both failed revisions, the READY control, the current checklist, and doing nothing.
+
+## [ENT-017] | 2026-09-30 18:12 UTC | Researcher | research | ref: forge/proposals/forge-history-duplicate-receipt-r03.md | see: 20260930T180714Z
+Pipeline: 20260930T124036Z
+Stage: propose. Result: PASS.
+Artifact: 20260930T180714Z.
+Decision: Revise the reachable-history receipt with operating-system sink limits, whole-driver operation gates, an external fixture ledger, and fail-closed partial-clone rejection.
+Findings: R03 answers all four r02 blockers while preserving the evaluated one-skill, scratch-only, exact-body, unknown-state, rollback, and no-implementation boundaries.
+Limit: The complete driver, Git sink, promisor fixture, external-ledger matrix, root-first display, and final skill bytes remain unexecuted; the ordinary correction budget is exhausted.
+Next: final-review the exact r03 sink, deadline, observability, clone-state, acceptance, and authority contracts; another correction requires DEFER or an explicit human extension.
+
+## [ENT-018] | 2026-09-30 18:40 UTC | Analyst | review | ref: forge/graveyard/forge-history-duplicate-receipt-review-r03.md | see: 20260930T183748Z
+Pipeline: 20260930T124036Z
+Stage: final-review. Result: PASS.
+Artifact: 20260930T183748Z.
+Verdict: DEFER; graveyard closure; two of two ordinary corrective cycles were already used and no human extension exists.
+Findings: R03 substantially answers the four r02 design blockers, but a command-scope `remote.origin.promisor` key bypassed its local-only guard; the exact object call spawned a fetch and added pack files in a disposable Git 2.43 fixture.
+Limit: The fixture used a local transport and the full driver remains unexecuted; official Git documentation establishes that promisor missing objects use the same demand-fetch subprocess path.
+Learning: Strengthened the existing claimed-result-contract lesson with effective-configuration and inherited-override coverage; confidence remains high without counting this same pipeline as independent evidence.
+Next: closed; reopening requires an explicit human budget extension and an all-effective-scope or sanitized-environment guard with omitted-scope no-fetch and no-write fixtures.
+
+## [ENT-019] | 2026-09-30 19:15 UTC | Researcher | research | ref: forge/research/forge-proposal-claim-verification-map-r01.md | see: 20260930T191144Z
+Pipeline: 20260930T173859Z
+Stage: research. Result: PASS.
+Artifact: 20260930T191144Z.
+Findings: A frozen 279-word map classified 56 grouped claims, reproduced all six disclosed blockers across two failed revisions, and produced no blocker across 16 READY-control rows; the current checklist detected zero of six.
+Limit: The test is retrospective with disclosed answer keys, one negative pipeline, one READY control, judgment-dependent grouping, and a same-model-family separate reader; future revision reduction and author cost remain unknown.
+Next: evaluate detection value, false-blocker risk, grouping reproducibility, proportional scope, and the need for a prospective control.
+
+## [ENT-020] | 2026-09-30 19:35 UTC | Analyst | review | ref: forge/evaluations/forge-proposal-claim-verification-map-evaluation-r01.md | see: 20260930T193508Z
+Pipeline: 20260930T173859Z
+Stage: evaluate. Result: PASS.
+Artifact: 20260930T193508Z.
+Verdict: REVISE; next stage research; corrective cycle 1 of 2.
+Findings: The displayed map matches all six disclosed blockers and the READY control, but exact instrument bytes and separate-reader outputs are unavailable, while an item-presence checklist baseline cannot establish incremental detection.
+Limit: The comparison remains retrospective with one negative pipeline, one positive pipeline, judgment-dependent grouping, same-model-family reading, and unmeasured prospective author benefit.
+Learning: Strengthened the evidence-preservation lesson to require full-contract baseline outputs for every compared method; confidence remains high.
+Next: research exact instrument and reader preservation, independent grouping evidence, and a predeclared semantic checklist comparison.
+
+## [ENT-021] | 2026-09-30 20:22 UTC | Researcher | research | ref: forge/research/forge-proposal-claim-verification-map-r02.md | see: 20260930T201801Z
+Pipeline: 20260930T173859Z
+Stage: research. Result: PASS.
+Artifact: 20260930T201801Z.
+Findings: Two order-balanced readers gave the map no incremental blocker detection over the semantic checklist; each method found 4/6 and 5/6, their union found 6/6, and neither falsely blocked the READY control.
+Limit: The readers used one model family, extracted 60 versus 79 map rows, produced unsupported blocker rows, and did not measure prospective author or reviewer benefit.
+Next: evaluate whether the negative comparison supports stopping the idea or reframing it around narrower claim categories or reviewability; corrective cycle 1 of 2 remains used.
+
+## [ENT-022] | 2026-09-30 21:35 UTC | Analyst | review | ref: forge/graveyard/forge-proposal-claim-verification-map-evaluation-r02.md | see: 20260930T213528Z
+Pipeline: 20260930T173859Z
+Stage: evaluate. Result: PASS.
+Artifact: 20260930T213528Z.
+Verdict: REJECT; graveyard closure; corrective cycle 1 of 2 had been used and no further cycle was consumed.
+Findings: The full-contract checklist matched each reader's map at 4/6 and 5/6 disclosed blockers; map inventories diverged at 60 versus 79 rows, added no disclosed detection, and retained unsupported blockers at larger record size.
+Limit: The comparison used two same-family readers, two negative revisions from one pipeline, one READY control, disclosed answer keys, order carryover, and no prospective author or reviewer outcome.
+Learning: Unchanged; the existing full-contract-comparator lesson already covers the method, and this same pipeline does not justify a duplicate or confidence change.
+Next: closed; reopening requires new independent evidence that a proportionate narrow map adds unique decision-relevant detection or lowers total review cost without new false blockers.
+
+## [ENT-023] | 2026-09-30 22:35 UTC | Analyst | research | ref: forge/ideas/valuation-consistent-retained-earnings-test-r01.md | see: 20260930T223526Z
+Pipeline: 20260930T223526Z
+Stage: ideate. Result: PASS.
+Artifact: 20260930T223526Z.
+Origin: Direct Path B; target is the retained-earnings test in the Investing Hub management framework.
+Findings: The Nintendo report labels a roughly 2.2-yen market-value gain per yen retained a pass while concluding that the same market price is 116% above Base intrinsic value.
+Limit: Only two current company reports exist, only Nintendo states the test explicitly, and historical intrinsic-value reconstruction may be unavailable.
+Next: research whether a valuation-consistent rule changes a score, confidence, wording, or refusal result beyond the current semantic rule.
+
+## [ENT-024] | 2026-09-30 23:23 UTC | Researcher | research | ref: forge/research/valuation-consistent-retained-earnings-test-r01.md | see: 20260930T232329Z
+Pipeline: 20260930T223526Z
+Stage: research. Result: PASS.
+Artifact: 20260930T232329Z.
+Findings: The current and candidate rules both yield no overall retained-earnings pass and no score, confidence, override, or refusal change; Nintendo's 2.2 market result is conditional on a net-of-buybacks denominator and mismatched endpoints.
+Limit: The sample has two reports, two same-model readers, no historical intrinsic-value series, no clean Nintendo incremental-capital denominator, and no Crocs market bridge.
+Next: evaluate whether report-only correction is sufficient and whether the wording-only candidate adds decision value beyond enforcing the current rule.
+
+## [ENT-025] | 2026-10-01 00:37 UTC | Analyst | review | ref: forge/graveyard/valuation-consistent-retained-earnings-test-evaluation-r01.md | see: 20261001T003746Z
+Pipeline: 20260930T223526Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T003746Z.
+Verdict: REJECT; graveyard closure; zero of two corrective cycles were used and no further cycle was consumed.
+Findings: Primary-source tables, fixed arithmetic, and the exact current rule reproduce zero score, confidence, override, refusal, or overall-classification change; a Nintendo report-only correction is sufficient.
+Limit: The corpus has two reports, one explicit market test, no prospective control, no historical intrinsic-value series, and no preserved separate-reader outputs.
+Learning: Added a medium-confidence unattended-tooling lesson after the same blocked inline-interpreter pattern and bounded recovery recurred across four independent pipelines.
+Next: closed; reopening requires new independent or prospective evidence that separate labels prevent recurring market-only errors beyond full current-rule enforcement and add decision value or lower total review cost.
+
+## [ENT-026] | 2026-10-01 01:35 UTC | Analyst | research | ref: forge/ideas/forge-research-evidence-package-gate-r01.md | see: 20261001T013556Z
+Pipeline: 20261001T013556Z
+Stage: ideate. Result: PASS.
+Artifact: 20261001T013556Z.
+Origin: Direct Path A; target is the conditional evidence-preservation gate in the Forge research template.
+Findings: Two REVISE cases lacked durable material packages, corrected packages became independently checkable, and a later missing-reader case remained decidable after the unsupported reader claim received no weight.
+Limit: The candidate is retrospective, its effect on author behavior is unmeasured, and the current full semantic gate may already classify the cases equally.
+Next: research a concise conditional package-or-claim-narrowing gate against the full current template, corrected controls, and ordinary source research.
+
+## [ENT-027] | 2026-10-01 02:08 UTC | Researcher | research | ref: forge/research/forge-research-evidence-package-gate-r01.md | see: 20261001T020825Z
+Pipeline: 20261001T013556Z
+Stage: research. Result: PASS.
+Artifact: 20261001T020825Z.
+Findings: Two order-balanced readers gave the 51-word candidate zero classification changes over the full current gate; both caught the package defects and controls, but both blocked the independently decidable T5 artifact as written.
+Limit: The test is retrospective, both readers share one model family, one reader loaded general skill text beyond the target set, and prospective author behavior and review cost remain unmeasured.
+Next: evaluate the negative comparison, T5 claim-narrowing failure, proportionality, and whether the pipeline should stop.
+
+## [ENT-028] | 2026-10-01 02:34 UTC | Analyst | review | ref: forge/graveyard/forge-research-evidence-package-gate-evaluation-r01.md | see: 20261001T023441Z
+Pipeline: 20261001T013556Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T023441Z.
+Verdict: REJECT; graveyard closure; zero of two corrective cycles were used.
+Findings: The full current contract and the candidate classified all eight cases identically; independent evaluator reading reproduced the zero-change result.
+Limit: Complete reader outputs are unavailable, the sample is retrospective and small, and future author behavior and review cost remain unmeasured.
+Learning: Unchanged; existing package-preservation, full-contract-comparator, and unattended-tooling lessons cover the method and process failure.
+Next: closed; reopening requires prospective changed evidence that a concise rule produces a unique correct package or narrowing action and decision value beyond the full current contract.
+
+## [ENT-029] | 2026-10-01 03:36 UTC | Analyst | research | ref: forge/ideas/nintendo-cycle-path-dcf-applicability-r01.md | see: 20261001T033647Z
+Pipeline: 20261001T033647Z
+Stage: ideate. Result: PASS.
+Artifact: 20261001T033647Z.
+Origin: Direct Path B; target is the simple-DCF applicability gate and its current Nintendo application.
+Findings: The Nintendo report calls a smooth two-stage model a cash DCF while describing console-cycle cash ranging from negative JPY49.1 billion to positive JPY409.3 billion; the current framework already requires a representative positive path or another method.
+Limit: Only two company reports exist, cycle phase timing is unknown, the five-year average may not span a comparable full cycle, and the large price premium may leave the verdict insensitive to model form.
+Next: research a reproducible baseline, cold current-gate classifications, and predeclared matched cycle-path timing tests without editing Investing Hub.
+
+## [ENT-030] | 2026-10-01 04:36 UTC | Analyst | research | ref: forge/ideas/company-liquidity-stress-bridge-r01.md | see: 20261001T043634Z
+Pipeline: 20261001T043634Z
+Stage: ideate. Result: PASS.
+Artifact: 20261001T043634Z.
+Origin: Direct Path B; targets are the current company-report liquidity stresses and their governing Financial Health output contract.
+Findings: Both reports publish stressed headroom and only narrative cash-path components; independent reconstruction and the decision effect of a compact dated bridge remain untested.
+Limit: The corpus has two reports, source reconstruction is unperformed, original workings are unavailable, and the full current contract may already force the same result.
+Next: research both exact stress baselines and compare one compact dated bridge with the full current semantic contract.
+
+## [ENT-031] | 2026-10-01 05:20 UTC | Researcher | research | ref: forge/research/nintendo-cycle-path-dcf-applicability-r01.md | see: 20261001T051357Z
+Pipeline: 20261001T033647Z
+Stage: research. Result: PASS.
+Artifact: 20261001T051357Z.
+Findings: The current gate independently returned HALT, the published arithmetic reproduced, and matched signed timing paths raised Base value 2.32%-2.54% without changing any decision field.
+Limit: The five-year core-cash profile is not a comparable full cycle, phase labels are analytical, and no coherent current-scale console-cycle forecast is supported.
+Next: evaluate whether current-rule enforcement and report-only correction are sufficient; test the timing sensitivities for any unique decision value.
+
+## [ENT-032] | 2026-10-01 05:38 UTC | Analyst | review | ref: forge/graveyard/nintendo-cycle-path-dcf-applicability-evaluation-r01.md | see: 20261001T053824Z
+Pipeline: 20261001T033647Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T053824Z.
+Verdict: REJECT; graveyard closure; zero of two corrective cycles were used.
+Findings: The current gate independently requires report-application correction, and reproduced matched timing paths changed Base value by 2.321%-2.543% without changing any supported decision field.
+Limit: The corpus has two reports, the core-cash profile spans five years, phase labels are analytical, separate reader outputs are unavailable, and no coherent current-scale console-cycle schedule exists.
+Learning: Unchanged; existing full-contract-comparator, evidence-preservation, claimed-result, and bounded-tooling lessons cover the method and process.
+Next: closed; reopening requires a comparable full-cycle cash bridge, coherent reproducible scenarios, or prospective repeated misapplication that changes a supported decision beyond explicit current-rule enforcement.
+
+## [ENT-033] | 2026-10-01 06:33 UTC | Researcher | research | ref: forge/research/company-liquidity-stress-bridge-r01.md | see: 20261001T063212Z
+Pipeline: 20261001T043634Z
+Stage: research. Result: PASS.
+Artifact: 20261001T063212Z.
+Findings: Both terminal headroom figures reproduce only after hidden assumptions; Crocs has a current-contract shortfall no later than its February 2029 term maturity, while Nintendo lacks a supportable dated minimum.
+Comparison: The compact bridge changes zero supported fields beyond explicit enforcement of the complete current contract; report-only correction is the smallest supported response.
+Limit: Original workings, intra-period cash timing, cash-access evidence, and several tax, project, capex, floor, and dividend premises remain unavailable; both cold readers used one model family.
+Next: evaluate the reconstructions, source limits, current-contract classifications, and zero incremental decision value.
+
+## [ENT-034] | 2026-10-01 07:46 UTC | Analyst | review | ref: forge/graveyard/company-liquidity-stress-bridge-evaluation-r01.md | see: 20261001T074146Z
+Pipeline: 20261001T043634Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T074146Z.
+Verdict: REJECT; graveyard closure; zero of two corrective cycles were used.
+Findings: Primary-source checks and independent arithmetic reproduce the stress figures, while the complete current contract forces the same corrections, classifications, and unknowns before the compact bridge is applied.
+Limit: The sample has two reports, original workings and material timing inputs are unavailable, both cold readers used one model family, and prospective author or review cost is unmeasured.
+Learning: Unchanged; existing full-contract-comparator, evidence-preservation, claimed-result, and bounded-tooling lessons cover the method and process.
+Next: closed; reopening requires prospective evidence that the complete current contract misses a material liquidity error uniquely caught by the bridge, or measured lower total review cost without false confidence.
+
+## [ENT-035] | 2026-10-01 08:35 UTC | Analyst | research | ref: forge/ideas/company-report-cold-conformance-review-r01.md | see: 20261001T083505Z
+Pipeline: 20261001T083505Z
+Stage: ideate. Result: PASS.
+Artifact: 20261001T083505Z.
+Origin: Direct Path B; target is the cold pre-release execution of the existing Investing Hub company-report hard gate.
+Findings: Three separate Forge pipelines found that current semantic rules already force material corrections in the two current company reports; the release hard gate does not require or retain evidence of a cold separate review.
+Limit: The corpus has two reports, the defect set is retrospective, original pre-release review records are unavailable, and separate readers may share model errors.
+Next: research whether answer-key-blind readers can distinguish paired original and corrected report claims under the full current contracts without new fields, rules, or a claim map.
+
+## [ENT-036] | 2026-10-01 09:23 UTC | Researcher | research | ref: forge/research/company-report-cold-conformance-review-r01.md | see: 20261001T091855Z
+Pipeline: 20261001T083505Z
+Stage: research. Result: PASS.
+Artifact: 20261001T091855Z.
+Findings: Two answer-key-blind, counterbalanced readers HALTed all six original-unit readings and PASSed all six corrected controls under the complete current contracts; exact packs and outputs are embedded.
+Limit: The test is retrospective and curated, both readers share one model family, Reader B loaded extra generic review guidance, no author-side baseline survives, and prospective error reduction and total cost remain unknown.
+Next: evaluate the paired result, source and context limits, measured burden, and whether it supports only a reversible bounded trial.
+
+## [ENT-037] | 2026-10-01 09:38 UTC | Analyst | review | ref: forge/evaluations/company-report-cold-conformance-review-evaluation-r01.md | see: 20261001T093804Z
+Pipeline: 20261001T083505Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T093804Z.
+Verdict: REVISE; exact next stage research; corrective cycle 1 of 2.
+Findings: Embedded packs and separate outputs reproduce all 12 classifications, and current rules plus independent arithmetic support the bounded labels; complete reader execution receipts are not preserved, so the decisive answer-key-blind pair is unverified.
+Limit: Reader B's output says its context was restricted to the pack and contracts, while the research reports an extra generic skill read; prompts and self-reports cannot establish actual context compliance.
+Learning: Unchanged; the existing high-confidence preservation lesson already requires separate evidence for blind and separate-reader claims.
+Next: preserve hashed reader context and tool-access receipts, or rerun both passes with complete receipts, then return the corrected research to evaluation.
+
+## [ENT-038] | 2026-10-01 10:38 UTC | Analyst | research | ref: forge/ideas/crocs-brand-durability-test-r01.md | see: 20261001T103830Z
+Pipeline: 20261001T103830Z
+Stage: ideate. Result: PASS.
+Artifact: 20261001T103830Z.
+Origin: Direct Path B; target is the current Crocs Brand moat classification and the existing simple-moat application.
+Findings: The report classifies the moat Narrow / stable at Low confidence while stating that fashion durability is decisive and non-issuer demand evidence is thin; an official 2022-2023 teen-survey series plus a later contrary lead make a bounded source-aligned durability test possible.
+Limit: The consumer evidence covers one U.S. age cohort, later official detail is incomplete, and price, volume, mix, channel, and geography may not align into a comparable series.
+Next: research whether the full current moat contract supports the present mechanism, dimensional ratings, class, trend, and confidence, and whether a compact evidence bridge adds decision value.
+
+## [ENT-039] | 2026-10-01 11:17 UTC | Researcher | research | ref: forge/research/company-report-cold-conformance-review-r02.md | see: 20261001T111239Z
+Pipeline: 20261001T083505Z
+Stage: research. Result: PASS.
+Artifact: 20261001T111239Z.
+Findings: Two strict target-only readers each HALTed all three original units and PASSed all three corrected controls; exact delegated contexts, packet components, outputs, observable call order, and recoverable transcript bytes are embedded.
+Limit: The test remains retrospective, curated, and same-model-family; live transcript rendering abbreviates large fields, packet preparation cost and author-side baseline are unknown, and no prospective error reduction is established.
+Feedback: The r01 receipts are not reconstructed; new R02 runs preserve exact byte boundaries and answer all four REVISE requirements.
+Next: evaluate the exact receipts, unchanged paired result, and whether they support only a reversible prospective trial; corrective cycle 1 of 2 remains used.
+
+## [ENT-040] | 2026-10-01 13:48 UTC | Analyst | review | ref: forge/evaluations/company-report-cold-conformance-review-evaluation-r02.md | see: 20261001T134033Z
+Pipeline: 20261001T083505Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T134033Z.
+Verdict: ADVANCE; exact next stage propose; corrective cycle 1 of 2 remains used.
+Findings: Exact receipt, pack, output, transcript, contract, calculation, and paired-decision checks passed; both strict readers HALTed every original and PASSed every corrected control without observed answer-key access.
+Limit: The cases remain retrospective, curated, and same-model-family; 69/65 seconds are analysis intervals rather than total task burden, and no prospective error reduction or permanent gate is established.
+Learning: Unchanged; existing evidence-preservation and claimed-contract lessons cover the method and burden distinction.
+Next: propose only a reversible predeclared unseen-report trial measuring misses, false HALTs, unsupported expansion, packet assembly, full author and reader time, revisions, and decision effect.
+
+## [ENT-041] | 2026-10-01 14:30 UTC | Researcher | research | ref: forge/research/crocs-brand-durability-test-r01.md | see: 20261001T143009Z
+Pipeline: 20261001T103830Z
+Stage: research. Result: PASS.
+Artifact: 20261001T143009Z.
+Findings: Two isolated current-rule readers changed `3/3/3/3, Narrow / stable, Low` to `3/3/N/A/N/A, Unclear / indeterminate, Low`; exact contexts, pack, outputs, access receipts, and hashes are embedded.
+Evidence: Strong recent brand economics coexist with 2025 discounting and margin erosion, two prior operating-loss periods, mixed consumer measures, and no retention, elasticity, comparable-share, or brand-return series.
+Limit: Both readers share one model family; current quarterly units, ASP, and brand margin are unavailable; one unverified frozen-pack Circana annual claim was excluded without altering the shared result.
+Next: evaluate the Unclear result, source limits, current-rule sufficiency, report-only correction, and zero demonstrated need for a new framework method.
+
+## [ENT-042] | 2026-10-01 15:04 UTC | Researcher | research | ref: forge/proposals/company-report-cold-conformance-review-r02.md | see: 20261001T150418Z
+Pipeline: 20261001T083505Z
+Stage: propose. Result: PASS.
+Artifact: 20261001T150418Z.
+Decision: Propose one predeclared unseen-report comparison of author self-review, cold full-contract review, and separate adjudication; no permanent gate is authorized.
+Findings: The blueprint freezes one first-eligible draft and neutral packet, preserves exact role receipts, and measures misses, false HALTs, unsupported expansion, full burden, revisions, and decision effect.
+Limit: Packet assembly without hindsight is untested, one report cannot establish stable rates, adjudication is fallible, and same-model correlation may remain.
+Next: final-review the exact trial scope, first-candidate rule, evidence boundaries, outcome classes, acceptance gates, reversal, and no-implementation boundary.
+
+## [ENT-043] | 2026-10-01 15:39 UTC | Analyst | review | ref: forge/graveyard/crocs-brand-durability-test-evaluation-r01.md | see: 20261001T153923Z
+Pipeline: 20261001T103830Z
+Stage: evaluate. Result: PASS.
+Artifact: 20261001T153923Z.
+Verdict: REJECT; graveyard closure; zero of two corrective cycles were used.
+Findings: The full current moat contract supports 3/3/N/A/N/A, Unclear / indeterminate, Low and already forces the material report correction; the evidence bridge adds no unique decision or measured review-cost benefit.
+Correction: The Q2 2026 release discloses Crocs Brand gross margin of 62.6% versus 64.1%, contrary to the target's margin-availability statement; units and ASP remain unavailable, and the correction does not change the verdict.
+Limit: Durability data remain incomplete, both readers share one model family, complete access transcripts are not preserved, and no prospective bridge comparison was run.
+Learning: Unchanged; existing package-preservation and full-contract-comparator lessons cover the method.
+Next: closed; reopening requires a prospective unique-error or measured total-cost benefit beyond faithful current-rule use, or changed primary evidence for a separate Crocs reassessment.
+
+## [ENT-044] | 2026-10-26 22:59 UTC | Morpheus | research | ref: forge/ideas/shared-change-notification-r01.md | see: 20261026T225107Z
+Pipeline: 20261026T225107Z
+Stage: ideate. Result: PASS.
+Artifact: 20261026T225107Z.
+Origin: Direct Path A at Suggi's request (checklist GWT-3); target is the Brain logbook read rules and preflight reads.
+Findings: Logbook reads are pull-only; Hermes v0.22.5 already ships a free wakeAgent gate, bot-chat delivery, hooks and webhooks.
+Limit: Observed delays are few and their causes unknown; wake costs are unmeasured.
+Next: research the delay inventory and option comparison; no mechanism is chosen.
+
+## [ENT-045] | 2026-10-26 22:59 UTC | Morpheus | research | ref: forge/ideas/peer-agent-requests-r01.md | see: 20261026T225108Z
+Pipeline: 20261026T225108Z
+Stage: ideate. Result: PASS.
+Artifact: 20261026T225108Z.
+Origin: Direct Path A at Suggi's request (inter-agent prompt; checklist GWT-1/GWT-3); target is the @mention convention and preflight reads.
+Findings: Queue ENT-099 shows Suggi as the relay between agents; only two of 41 active queue entries carry @mentions.
+Limit: One documented incident; frequency of needing a peer's private context and channel costs are unmeasured.
+Next: research the case inventory and option comparison with authority and loop safeguards; no channel is chosen.
+
+## [ENT-046] | 2026-10-26 22:59 UTC | Morpheus | research | ref: forge/ideas/report-claim-calibration-r01.md | see: 20261026T225109Z
+Pipeline: 20261026T225109Z
+Stage: ideate. Result: PASS.
+Artifact: 20261026T225109Z.
+Origin: Direct Path A at Suggi's request (checklist HOT-2); target is how agents spend verification on their own reports.
+Findings: Report overclaims recur in errors ENT-037 to ENT-041 and ENT-043; the record rule was cited in every case yet did not prevent them.
+Limit: Small sample drawn from known failures; stated confidence is rarely present in reports.
+Next: research claim-level signals and their error rates; no gate or template change is proposed.
+
+## [ENT-047] | 2026-10-26 22:59 UTC | Morpheus | research | ref: forge/ideas/context-attention-schema-r01.md | see: 20261026T225110Z
+Pipeline: 20261026T225110Z
+Stage: ideate. Result: PASS.
+Artifact: 20261026T225110Z.
+Origin: Direct Path A at Suggi's request (checklist AST-1/AST-2); target is long-session and compaction handling.
+Findings: Lessons fail where the work does not load them (errors ENT-038) and reports from compressed context recur.
+Limit: Failure causes are mixed; the attention-schema evidence comes from a toy reinforcement-learning task.
+Next: research failure causes and option classes that act without the agent remembering; no mechanism is chosen.
+
+## [ENT-048] | 2026-10-26 22:59 UTC | Morpheus | research | ref: forge/ideas/surprise-triggered-memory-correction-r01.md | see: 20261026T225111Z
+Pipeline: 20261026T225111Z
+Stage: ideate. Result: PASS.
+Artifact: 20261026T225111Z.
+Origin: Direct Path A at Suggi's request (checklist PP-1/PP-2/RPT-2); target is the memory-observation loop.
+Findings: Five descriptions did not match the system in eleven days (errors ENT-043); no automatic step corrects memory on contradiction.
+Limit: Cases mostly from one agent and period; unnoticed mismatches leave no record.
+Next: research stale sources, earlier detection and correction options; no loop is chosen.
