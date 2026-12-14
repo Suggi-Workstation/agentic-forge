@@ -1,4 +1,4 @@
-version: '4.3'
+version: '4.4'
 status: provisional-agent-curated
 description: Proposal-ending Forge workflow, template and pipeline-artifact retrieval benchmark.
 queries:
@@ -75,8 +75,7 @@ queries:
   - governance/template-evaluation.md
   domain: templates
 - qid: f020
-  question: Once an evaluator finishes its verdict, how does it decide on a method lesson, and where is
-    a lesson edit that fails reported?
+  question: What evidence does a reusable Forge method lesson need before it can be rated low, medium, or high confidence?
   gold_files:
   - LEARNINGS.md
   domain: control
