@@ -18,7 +18,7 @@ conflicting, missing, or out-of-scope state. Use the configured model.
 
 ## Procedure
 
-1. Read `ANCHOR.md`, `STATUS.md`, `forge/protocol.md`, and `LEARNINGS.md`.
+1. Read `STATUS.md`, `forge/protocol.md`, and `LEARNINGS.md`.
    Method memory is available before evidence gathering and proposal work.
 2. Validate the entire STATUS board and apply the protocol's Pipeline Board
    and Selection rule. A run started for a named pipeline and stage works

@@ -7,14 +7,15 @@ disable-model-invocation: false
 # Forge Ideate
 
 Create one useful question, not a research report or an early proposal.
-A new idea is written by its author (Suggi or a core agent) and published
-with `scripts/forge-submit.py`. A reframe runs only through
+A new idea is written by its author (Suggi or a core agent), on any subject
+the author works on, and published with `scripts/forge-submit.py`; its
+research then starts by itself. A reframe runs only through
 `forge-loop-evaluate` at `ideate` and follows the common transaction in
 `forge/protocol.md`. Both use `governance/template-idea.md`.
 
 ## Procedure
 
-1. Read ANCHOR in full, STATUS, protocol, and LEARNINGS before selecting a lead.
+1. Read README, STATUS, protocol, and LEARNINGS before settling the question.
    For a reframe, read the existing idea and evaluation/review verdict;
    preserve the original pipeline ID. PASS when the assignment and method
    lessons are understood; HALT on missing or conflicting inputs.
@@ -24,7 +25,8 @@ with `scripts/forge-submit.py`. A reframe runs only through
    links. Check exact-proposal decisions in active and archived progress
    logs, including accepted and pending proposals. A search snippet is not
    a duplicate verdict. Record compared paths and why work is distinct.
-3. Use `query-brain-vps` to check prior knowledge. If ANCHOR path C is chosen,
+3. Check prior knowledge in the Brain with your repository search. When
+   reflections are the lead, read them in `agentic-brain:reflections/`:
    use the caller's selection or a bounded random sample from enumerated
    reflection paths (actual tool sampling, not a hand-picked list called
    random). Record how selection was made and read chosen files in full.
@@ -37,7 +39,14 @@ with `scripts/forge-submit.py`. A reframe runs only through
    Write a provisional hypothesis, alternative explanation, and unknowns to
    the loop's scratch file; then check sources. New findings may expand or
    change the question.
-5. Compare the final candidate again against prior work. For new ideation,
+5. Weigh the candidate. Prefer a question with observed evidence of a real
+   problem or opportunity, a named target a proposal would change, decisive
+   evidence obtainable with the available tools, a result that could change
+   a decision compared with the simplest existing approach or doing
+   nothing, and a first test small enough for one research stage. Consider
+   improving, correcting or simplifying an existing file, skill or
+   framework before proposing a new one.
+   Compare the final candidate again against prior work. For new ideation,
    if it is covered, already resolved, or closed without justified reopening,
    return NO-OP without a new artifact. If a requested reframe has no viable
    correction, HALT for human clarification under the protocol. It is not a

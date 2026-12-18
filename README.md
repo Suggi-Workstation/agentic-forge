@@ -1,7 +1,11 @@
 # Agentic Forge
 
 The Agentic Forge turns useful questions into evidence-backed proposals
-through stage-based research and evaluation. This repository contains
+through stage-based research and evaluation. Suggi and the core agents
+submit the questions, on any subject they work on. A successful pipeline
+ends in one evidence-backed proposal for Suggi to decide on, not an
+automatic implementation; stopping an unsupported idea is also a useful
+result. This repository contains
 canonical blueprints only. Installing skills or scheduling loops is a
 separate task requiring Suggi's authorization; repository contents do not establish live
 deployment state.
@@ -75,7 +79,6 @@ Copying or scheduling them requires Suggi's instruction.
 
 ## State and Memory
 
-- `ANCHOR.md`: agent/investing subjects and reflection-led discovery.
 - `STATUS.md`: one row per open pipeline; selection and row updates follow the protocol.
 - `LEARNINGS.md`: method lessons written only after `evaluate` or
   `final-review`; read from the start of idea selection and during later work.
@@ -110,6 +113,8 @@ interpretations as hypotheses rather than established facts.
 - Never write to agentic-brain or investing-hub from a Forge procedure.
 - Never edit profiles, shared skills, cron, services, or runtime config.
 - Never push directly; the VPS watcher publishes verified commits.
+- A Forge result is never an automatic security recommendation or
+  portfolio action.
 - ASCII only. All connected artifacts share `pipeline: <idea r01 id>`;
   lean metadata and explicit links preserve immutable provenance.
 

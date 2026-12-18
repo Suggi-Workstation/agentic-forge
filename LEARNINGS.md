@@ -46,7 +46,8 @@ the artifact's Learning Decision.
   lessons with a reason; Git preserves prior wording.
 - A lesson may improve future behavior but cannot authorize governance,
   runtime, profile, or external-repository changes. A confirmed lesson that
-  should become a skill, template, or protocol rule is a Path A idea.
+  should become a skill, template, or protocol rule needs an idea submitted
+  by Suggi or a core agent.
 
 ## Learning Admission Gate
 
@@ -70,12 +71,11 @@ edit; keep the legitimate stage result and this file unchanged.
   tests but kept only summaries or hashes, so evaluators could not check them. A
   fourth pipeline preserved its complete fixtures, calls, and raw result bytes,
   and a separate evaluator used them to reproduce every claimed outcome. In
-  pipeline `20260930T173859Z`, the displayed map could be checked against six
-  disclosed defects, but the hashed instrument bytes, separate reader output,
-  and semantic checklist baseline were not preserved as distinct records; the
-  evaluation could not verify the reproduction or incremental 6/6-versus-0/6
-  comparison. See
-  `forge/evaluations/forge-proposal-claim-verification-map-evaluation-r01.md`.
+  a later pipeline on a proposal claim-verification map, the displayed map
+  could be checked against six disclosed defects, but the hashed instrument
+  bytes, separate reader output, and semantic checklist baseline were not
+  preserved as distinct records; the evaluation could not verify the
+  reproduction or incremental 6/6-versus-0/6 comparison.
 - **Confidence:** High for runnable-package, raw-output, and full-contract
   comparator preservation. Four independent pipelines exposed the failure, and
   a separate later pipeline showed that applying the lesson made its procedural
@@ -101,21 +101,20 @@ edit; keep the legitimate stage result and this file unchanged.
   fix, it reproduced all declared outcomes but rejected a valid real record
   shape. In another, an evaluation design froze matched control and treatment
   runs but graded only each run's first command choice, so a denied attempt
-  later in the run could still pass the claim. In pipeline `20260930T083956Z`,
-  a first replay let every `STALE` subtype wait despite an exact-HEAD-lag claim;
-  after the trigger and action clauses were mapped to controls, an independent
-  rerun reproduced all 22 corrected expectations. In pipeline
-  `20260930T124036Z`, a proposal probed a blob body before its declared size gate
+  later in the run could still pass the claim. In a pipeline on a bounded
+  index-freshness recheck, a first replay let every `STALE` subtype wait
+  despite an exact-HEAD-lag claim; after the trigger and action clauses were
+  mapped to controls, an independent rerun reproduced all 22 corrected
+  expectations. In a pipeline on a Forge-history duplicate receipt, a
+  proposal probed a blob body before its declared size gate
   and named an elapsed ceiling without a running-command deadline predicate;
   final review returned REVISE before either bound was treated as testable. A
   later review in the same pipeline found that a local-only clone guard omitted
   command-scope Git configuration: a disposable fixture supplied a promisor key
   through `GIT_CONFIG_*`, after which the guarded object call spawned a fetch and
-  added object-database files. See
-  `forge/final-reviews/forge-history-duplicate-receipt-review-r01.md` and
-  `forge/graveyard/forge-history-duplicate-receipt-review-r03.md`.
+  added object-database files.
 - **Confidence:** High. Four independent pipelines exposed claimed-contract or
-  operation-order undercoverage, and pipeline `20260930T083956Z` showed that
+  operation-order undercoverage, and the index-freshness pipeline showed that
   applying the lesson made its corrected trigger boundary and action sequence
   independently checkable. The later same-pipeline configuration-scope case
   strengthens the consequence but does not add an independent trial.
@@ -128,9 +127,9 @@ edit; keep the legitimate stage result and this file unchanged.
   scope and inherited override or sanitize the exact child environment, then
   test an omitted-scope counterexample. Narrow the result claim whenever the
   grader deliberately omits one.
-- **Single-outcome rubrics (low confidence):** In pipeline `20261001T083505Z`,
-  a false HALT with no unique detection met two outcome definitions. See
-  `forge/final-reviews/company-report-cold-conformance-review-review-r02.md`.
+- **Single-outcome rubrics (low confidence):** In one final review of a
+  company-report cold-review design, a false HALT with no unique detection
+  met two outcome definitions.
   Consider testing combinations of findings, not just each class in isolation.
   Count matching classes per valid case; zero exposes a gap, more than one
   requires precedence or narrower definitions. This is one design review.
@@ -141,13 +140,12 @@ edit; keep the legitimate stage result and this file unchanged.
   revision or ref set, group logical artifacts by pipeline plus artifact ID, and
   retain path, containing commit, and blob as provenance. Describe absence only
   inside that reachable corpus, never as archival completeness.
-- **Evidence:** Pipeline `20260930T124036Z` recovered 39 reachable Forge paths
+- **Evidence:** One pipeline on a Forge-history duplicate receipt recovered
+  39 reachable Forge paths
   but only 34 logical artifact IDs at one frozen revision; five rename or move
   copies stayed within their pipelines, while exact historical bodies changed
   two bounded duplicate or reopening decisions without inventing a missing
-  human disposition. See
-  `forge/research/forge-history-duplicate-receipt-r01.md` and
-  `forge/evaluations/forge-history-duplicate-receipt-evaluation-r01.md`.
+  human disposition.
 - **Confidence:** Low. One pipeline and an independent evaluation reproduced the
   bounded corpus and identity result; behavior across later resets, larger
   histories, and other repositories is untested.
@@ -164,11 +162,8 @@ edit; keep the legitimate stage result and this file unchanged.
   bounded native tool can supply the same evidence; when code is necessary,
   write and inspect one task-owned scratch script before execution.
 - **Evidence:** Unattended inline-interpreter or heredoc probes were blocked
-  before execution in pipelines `20260930T083956Z`, `20260930T124036Z`,
-  `20260930T173859Z`, and `20260930T223526Z`; bounded file tools and fixed
-  commands recovered the required evidence in each case. See
-  `logbook/errors.log` and
-  `forge/graveyard/valuation-consistent-retained-earnings-test-evaluation-r01.md`.
+  before execution in four separate pipelines; bounded file tools and fixed
+  commands recovered the required evidence in each case.
 - **Confidence:** Medium. Four independent pipelines, across Analyst and
   Researcher contexts and multiple stages, reproduce the failure and recovery
   pattern. No prospective stage has yet shown that applying this lesson removes

@@ -27,7 +27,9 @@ and `governance/template-research.md` before writing.
    date claims, distinguish observation from inference, and check source
    independence and contrary evidence. Source access is read-only.
 4. Compare existing solutions, a smaller change, and doing nothing. For
-   investing questions, use the ANCHOR's Buffett/Munger criteria rather
+   investing questions, use Buffett and Munger value-investing criteria
+   (circle of competence, business quality, moat, management, risk,
+   intrinsic value, margin of safety, capital allocation) rather
    than generic optimization. Check decisive premises against independent
    evidence, or mark them unknown; never fabricate a source quota.
 5. Write one report in `forge/research/` under the template's checklist and
