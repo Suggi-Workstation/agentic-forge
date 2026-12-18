@@ -333,3 +333,8 @@ Recovery: A bounded search confirmed all 11 files remain in the configured scrat
 Pipeline: 20261001T083505Z
 Failure: The text search rejected an explicit NUL match with binary detection enabled, so the first sensitive-text scan did not run.
 Recovery: Separate encoding checks from text patterns. The proposal passed ASCII conversion and file identification; the corrected sensitive-text scan returned no matches.
+
+## [ENT-066] | 2026-12-18 11:29 UTC | Researcher | error | ref: forge/final-reviews/company-report-cold-conformance-review-review-r03.md | see: 20261218T112046Z
+Pipeline: 20261001T083505Z
+Failure: The catalog freshness query used a nonexistent repo column on the repo table.
+Recovery: Checked the table schema, queried by key and matched both Forge and Brain catalog revisions to their local HEADs before writing.
