@@ -55,9 +55,10 @@ Rules:
 3. Append one errors entry only when a real failure occurred.
 4. Commit the entry with the stage transaction.
 
-The loop stagger assumes non-overlapping sessions, not guaranteed
-mutual exclusion. Unexpected concurrent edits require a halt. No file lock
-is part of this blueprint.
+Stage runs are started one at a time, without guaranteed mutual
+exclusion. Unexpected concurrent edits require a halt. Stage runs use no
+file lock; `scripts/forge-submit.py` holds the clone's sync lock only
+while it commits a new idea.
 
 ## Archiving
 

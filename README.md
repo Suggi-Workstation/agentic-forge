@@ -28,26 +28,24 @@ Each session attempts one small stage in 10-15 minutes. An unfinished
 stage does not advance. Suggi approves, requests changes, defers, or rejects
 the exact discovery; implementation needs separate authorization.
 
-The evaluation loop originates ideas and performs evaluations/final reviews;
-the research loop researches those ideas, writes proposals, and condenses a
-READY proposal into its discovery. Each pipeline
-alternates between the two roles. Multiple pipelines can remain open:
-continue eligible work first, then the evaluation loop may originate one
-new idea if no review or reframe is ready, so several pipelines run at once.
+Suggi or a core agent writes an idea and submits it with
+`scripts/forge-submit.py` (`--help` lists the arguments; `--check`
+validates without writing). The research loop researches submitted ideas,
+writes proposals, and condenses a READY proposal into its discovery. The
+evaluation loop evaluates research, reviews final proposals, and reframes
+an idea when a verdict asks for it. No loop originates ideas. Each pipeline
+alternates between the two roles, and several pipelines can be open at once.
 Waiting pipelines stay intact.
 This is interleaved work across invocations, not permission for concurrent writes.
 
-## Cadence
+## Runs
 
-When Suggi enables the scheduled profile-local copies:
-
-- The research loop runs on the hour, for example 13:00, 14:00, 15:00.
-- The evaluation loop runs 30 minutes later, for example 13:30, 14:30, 15:30.
-- The 15-minute session limit leaves at least a 15-minute buffer.
-
-That future cadence assumes sessions do not overlap; it is not proof of
-mutual exclusion. There is no file lock, monitor, wrapper, or runtime setup
-in this blueprint. Unexpected concurrent edits require a halt.
+A submitted idea needs no schedule. Where the Forge is deployed, a
+dispatcher outside this repository starts one stage run at a time for the
+active row that waited longest, until each pipeline reaches Suggi or
+closes. Runs are not expected to overlap; that is not proof of mutual
+exclusion. Stage runs use no file lock. Unexpected concurrent edits
+require a halt.
 
 ## Canonical Skill Bundles
 
@@ -62,7 +60,7 @@ Research workflow (`research`, `propose`, `discover`):
 Idea and evaluation workflow (`ideate`, `evaluate`, `final-review`):
 
 - `forge-loop-evaluate`
-- `forge-ideate` (also uses `forge-loop-feynman`)
+- `forge-ideate` (submitting or reframing an idea; also uses `forge-loop-feynman`)
 - `forge-evaluate`
 
 Agent assignments are deployment choices, not part of these skill names or

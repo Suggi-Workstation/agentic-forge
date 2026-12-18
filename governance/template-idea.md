@@ -3,6 +3,8 @@
 Use the Artifact Contract in `forge/protocol.md`. Tier: `idea`.
 Field order: `name`, `id`, `tier`, `pipeline`, `author`, `tags`, `links`,
 `confidence`. Every field is mandatory; tags must be nonempty.
+For a new idea, `scripts/forge-submit.py` writes this metadata: supply
+only the title and the four sections below, without the checklist.
 Destination: `forge/ideas/`. The root idea r01 starts the shared pipeline ID;
 a reframe keeps that ID. Render the sections below as the artifact body,
 replacing instructional text with evidence-backed content.

@@ -21,10 +21,11 @@ conflicting, missing, or out-of-scope state. Use the configured model.
 1. Read `ANCHOR.md`, `STATUS.md`, `forge/protocol.md`, and `LEARNINGS.md`.
    Method memory is available before evidence gathering and proposal work.
 2. Validate the entire STATUS board and apply the protocol's Pipeline Board
-   and Selection rule. Select the oldest eligible `research` or `propose`
-   or `discover` row. If none exists, return NO-OP without writes. Never ideate while
-   waiting; that belongs to `forge-loop-evaluate`. Invalid rows or inputs
-   HALT the invocation rather than being skipped.
+   and Selection rule. A run started for a named pipeline and stage works
+   on that row only; otherwise select the oldest eligible `research`,
+   `propose`, or `discover` row. If that row is gone or none exists, return
+   NO-OP without writes. Never ideate. Invalid rows or inputs HALT the
+   invocation rather than being skipped.
 3. Read and execute exactly one canonical skill under `governance/skills/`:
    - `research` -> `forge-research/SKILL.md`
    - `propose` -> `forge-propose/SKILL.md`

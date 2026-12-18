@@ -10,13 +10,15 @@ approved_by: Suggi
 
 ## Mission
 
-The Forge improves how agents research, reason, collaborate, learn, and
-build useful systems. A successful pipeline ends in one evidence-backed
-proposal for Suggi to decide on, not an automatic implementation. Stopping
-an unsupported idea is also a useful result.
+The Forge researches the questions Suggi and the core agents submit. A
+successful pipeline ends in one evidence-backed proposal for Suggi to
+decide on, not an automatic implementation. Stopping an unsupported idea
+is also a useful result.
 
-Each new idea starts from one path below. Paths A and B are subjects; Path C
-is a discovery method that must lead to an A or B subject. Helper questions
+Suggi or a core agent writes each idea and submits it; the Forge's research
+and evaluation roles never originate one. An idea may concern any subject
+its author works on. The paths below are common starting points, not
+limits: A and B are subjects, C is a discovery method. Helper questions
 are prompts for finding a lead, not a checklist to answer in full.
 
 ## Path A -- Agent Systems
@@ -85,7 +87,7 @@ Helper questions:
 Separate observations from interpretations, check current evidence, and do
 not mistake repeated accounts of one incident for independent confirmation.
 A reflection supplies a hypothesis, not proof or permission to change the
-system. Name the lead's subject, A or B, explain why it is worth pursuing
+system. Name the lead's subject, explain why it is worth pursuing
 over overlapping leads, and cite its origins.
 
 ## Selection Rule

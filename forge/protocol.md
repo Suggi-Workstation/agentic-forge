@@ -25,6 +25,9 @@ agent may run a supported stage; deployment assignments are outside this
 blueprint. The loop skills are `forge-loop-research` for `research`,
 `propose`, and `discover`, and `forge-loop-evaluate` for `ideate`,
 `evaluate`, and `final-review`.
+A new idea is written by Suggi or a core agent and published with
+`scripts/forge-submit.py`; no loop originates one. `ideate` in a loop is a
+requested reframe only.
 Record the actual agent in artifact authorship and log events, never as a
 substitute for stage eligibility. Evaluation and final review require an
 agent other than the target artifact's author, in a separate context that
@@ -38,7 +41,7 @@ and contexts do not eliminate confirmation bias or correlated model errors.
 
 | Stage | Output tier | Completed result and next stage |
 |:--|:--|:--|
-| `ideate` | `idea` | Valid question -> `research`; no worthwhile lead -> no write. |
+| `ideate` | `idea` | Submitted or reframed question -> `research`; no worthwhile lead -> no write. |
 | `research` | `research` | Honest evidence report, including uncertainty -> `evaluate`. |
 | `evaluate` | `evaluation` | `ADVANCE` -> `propose`; otherwise use the disposition rules. |
 | `propose` | `proposal` | Concrete proposal answering evaluation -> `final-review`. |
@@ -198,32 +201,34 @@ Validate every row before selecting work:
 
 After validation, select exactly one assignment:
 
-1. The research loop selects active rows at `research`, `propose`, or
-   `discover`.
-2. The evaluation loop first selects active rows at `evaluate` or
-   `final-review`. If none exist, select an active `ideate` reframe row.
+1. A run started for one named pipeline and stage works on exactly that
+   row. If the board no longer shows that pipeline as active at that stage
+   with that input, return NO-OP without writes.
+2. Otherwise the research loop selects active rows at `research`,
+   `propose`, or `discover`; the evaluation loop first selects active rows
+   at `evaluate` or `final-review` and, if none exist, an active `ideate`
+   reframe row.
 3. Within each eligible group, select the oldest `updated` timestamp;
    break ties by ascending pipeline ID. Do not select by table position.
-4. If the research loop has no eligible row, return NO-OP without writes.
-   If the evaluation loop has neither a review nor a reframe, read ANCHOR
-   fully and attempt one new ideation, even when other rows are waiting
-   for research or human review. Check all open and closed work for duplicates.
-5. New ideation adds a row only after completing an idea. It uses a fresh
-   pipeline ID and unused slug; it never overwrites a waiting row. No
-   worthwhile new lead means NO-OP. A requested reframe with no viable
-   correction HALTs for human clarification rather than creating a different
-   pipeline or repeatedly logging empty progress.
+4. No eligible row means NO-OP without writes. No loop originates an idea,
+   even on an empty board.
+5. A new idea enters only through `scripts/forge-submit.py`, run by its
+   author (Suggi or a core agent). It checks the idea body against the
+   idea template, then publishes the idea, its board row at `research`,
+   and the `ideate` event as one commit, with a fresh pipeline ID and an
+   unused slug; it never changes another row. A requested reframe with no
+   viable correction HALTs for human clarification rather than creating a
+   different pipeline or repeatedly logging empty progress.
 
 No pipeline may skip evaluation, final review, or human review because
 another is ready.
-Each invocation does one stage, not one stage per row and not an endless
-ideation loop. Several pipelines may be open at once, including waiting
-ones, so that loops and future agents always have eligible work. Open rows
-permit interleaving; they do not authorize overlapping writers or add
-runtime concurrency protection.
+Each invocation does one stage, not one stage per row. Several pipelines
+may be open at once, including waiting ones. Open rows permit interleaving;
+they do not authorize overlapping writers or add runtime concurrency
+protection.
 
 Selection gate: before any stage, PASS requires a valid board, eligible
-oldest assignment (or authorized new-idea fallback), checked inputs and
+oldest assignment (or the named one), checked inputs and
 authorship. Any invalid row or conflicting input HALTs the invocation;
 do not hide corruption by selecting another pipeline.
 
@@ -265,9 +270,8 @@ and a recorded budget; do not evade closure by creating a renamed duplicate.
    and recent log events before acting. Unknown dirty state, missing inputs,
    or inconsistent board/artifacts -> HALT for recovery, never guess.
 2. Apply Pipeline Board and Selection. Record the selected pipeline, input,
-   stage, current HEAD, board, and log state before substantive work. A new
-   idea has no pipeline ID until its root artifact is generated. Agent names
-   never substitute for stage eligibility. Read only the selected chain in
+   stage, current HEAD, board, and log state before substantive work. Agent
+   names never substitute for stage eligibility. Read only the selected chain in
    depth, while preserving the other rows and checking cross-pipeline duplicates.
 3. Execute one small stage in a 10-15 minute session, never chaining stages.
    Use the template gate before writing one completed artifact. `ideate`,
@@ -284,7 +288,7 @@ and a recorded budget; do not evade closure by creating a renamed duplicate.
 5. Before writing, recheck HEAD, the board, logs, and working tree against
    the recorded snapshot. Unexpected changes or another active writer require
    HALT and recovery; never replace the whole board from a stale snapshot.
-   Update only the selected STATUS row, or add the completed new idea's row.
+   Update only the selected STATUS row.
    Nonterminal handoffs explicitly use `state: active`; `pipeline` is the
    root idea ID, `active-artifact` is the output, and `stage` is the next action.
    `READY` sets `stage: discover`; a completed discovery sets
@@ -296,10 +300,8 @@ and a recorded budget; do not evade closure by creating a renamed duplicate.
    per `logbook/protocol.md`. For time exhaustion, keep the same stage/input,
    record a concise resume point and verified source links, and commit only
    the selected row/log changes: no completed artifact and no false advance.
-   If new ideation times out before creating a root, append only a meaningful
-   checkpoint with `Pipeline: none`; leave the board unchanged and do not
-   reserve a fabricated ID. Real tool failures go to the error log; remove
-   only this session's partial writes.
+   Real tool failures go to the error log; remove only this session's
+   partial writes.
 7. Re-read changed content. Validate the template, metadata order, Sources,
    links, board and preservation of every unselected row,
    ASCII, and absence of secrets. Review the entire diff and stage only
@@ -315,8 +317,7 @@ completed nonterminal stage, the artifact, selected STATUS row, and event
 agree on the pipeline and handoff. For closure, the verdict and event agree
 and only that pipeline's row is absent. Evidence-gap handoffs and checkpoints
 require no new completed artifact: verify the specified input, stage, and
-event against the outcome rules above. A pre-root checkpoint uses
-`Pipeline: none` and leaves the board unchanged. All unselected rows remain
+event against the outcome rules above. All unselected rows remain
 unchanged. NO-OP produces no writes. HALT: any check fails; do not advance
 faulty work.
 A correctly evidenced negative verdict is a successful evaluation, not a
@@ -332,8 +333,8 @@ failed procedural gate. Report publication as pending until remotely verified.
 - No profile, installed/shared-skill, model, cron, service, runtime, lock,
   monitor, or wrapper changes. Use the configured model for each stage;
   separate context and checked evidence do not guarantee independent errors.
-- The staggered schedule assumes non-overlapping sessions; it is not a lock or
-  proof against concurrency. Unexpected overlap or edits require HALT.
+- Runs are started one at a time; that is not a lock or proof against
+  concurrency. Unexpected overlap or edits require HALT.
 
 ## Verification Scenarios
 
@@ -358,10 +359,12 @@ adoption. These are blueprint checks, not a claim of live deployment.
 | A different authorized agent runs the same supported stage | Same routing and write permissions; actual authorship changes, not the workflow. |
 | The target's author attempts its evaluation or final review | HALT before the verdict; stage-neutral naming does not permit self-review. |
 | Researcher has no research/propose/discover row | Write-free NO-OP; never ideate or self-review. |
-| Analyst has a pending report or final proposal | Oldest eligible review first; no new idea in that run. |
+| Analyst has a pending report or final proposal | Oldest eligible review first. |
 | Analyst has no review but has a reframe | Ideate within that same pipeline; preserve its ID and budget. |
-| Analyst has no review/reframe; other pipelines await research, discovery, or Suggi | Attempt one distinct new idea from ANCHOR; preserve waiting rows. |
-| Empty board | Analyst attempts one idea; Researcher is NO-OP. |
+| Analyst has no review/reframe; other pipelines await research, discovery, or Suggi | Write-free NO-OP; ideas are submitted, never originated by a loop. |
+| Empty board | Both loops NO-OP. |
+| Suggi or a core agent submits an idea | `scripts/forge-submit.py` validates it and commits idea, row at `research`, and event together; another agent researches it. |
+| A run is started for a named row that has since moved | Write-free NO-OP. |
 | Two eligible rows or equal updated timestamps | Oldest updated first, then ascending pipeline ID. |
 | READY for pipeline A while B is runnable | A waits untouched; B may proceed, without implementation. |
 | Research author is the current idea author | HALT before research; framing and evidence gathering stay separate. |

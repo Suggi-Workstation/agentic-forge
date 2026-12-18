@@ -1,13 +1,14 @@
 ---
 name: forge-loop-evaluate
-description: "Run one Forge ideation, evaluation, or final review."
+description: "Run one Forge evaluation, final review, or reframe."
 user-invocable: false
 disable-model-invocation: false
 ---
-# Forge Loop -- Ideate and Evaluate
+# Forge Loop -- Evaluate and Reframe
 
-This entrypoint originates ideas, evaluates research, or reviews a final proposal,
-one bounded stage per session. It does not install or schedule itself.
+This entrypoint evaluates research, reviews a final proposal, or reframes an
+idea a verdict sent back, one bounded stage per session. It never originates
+an idea and does not install or schedule itself.
 
 ## Scope Gate
 
@@ -20,16 +21,15 @@ protocol's independent-agent/context requirement. Use the configured model.
 
 1. Read `ANCHOR.md`, `STATUS.md`, `forge/protocol.md`, and `LEARNINGS.md`.
 2. Validate the entire STATUS board and apply the protocol's Pipeline Board
-   and Selection rule: oldest eligible evaluation/final review first, then
-   oldest requested reframe. With neither, attempt one new idea from ANCHOR,
-   even if other pipelines await research, discovery, or Suggi; several
-   pipelines may be open at once. Invalid rows or missing
+   and Selection rule. A run started for a named pipeline and stage works
+   on that row only; otherwise take the oldest eligible evaluation/final
+   review first, then the oldest requested reframe. If that row is gone or
+   none exists, return NO-OP without writes. Invalid rows or missing
    inputs HALT the invocation; they are not permission to start new work.
-3. At `ideate`, read and execute `governance/skills/forge-ideate/SKILL.md`.
-   A new idea adds its own row without changing waiting pipelines; a reframe
-   retains its pipeline and correction history. Keep LEARNINGS read-only,
-   complete only the idea transaction and exit. No new lead is a write-free
-   NO-OP; a requested reframe with no viable correction follows protocol HALT.
+3. At `ideate`, read and execute `governance/skills/forge-ideate/SKILL.md`
+   as a reframe: it retains its pipeline and correction history. Keep
+   LEARNINGS read-only, complete only the idea transaction and exit. A
+   requested reframe with no viable correction follows protocol HALT.
 4. At `evaluate` or `final-review`, read and execute
    `governance/skills/forge-evaluate/SKILL.md` in its corresponding mode.
    The skill records a cold baseline before
@@ -62,5 +62,6 @@ edits require a recovery decision, never a guessed verdict or reset.
 PASS requires the selected template/protocol gates, correct single-pipeline
 handoff, unchanged unselected rows, and no chained stage. At evaluation or
 final review, also require an independent verdict, correct correction budget,
-and every learning edit passing its separate admission gate. Ideation keeps
-LEARNINGS unchanged. Otherwise HALT faulty writes; no worthwhile new lead is NO-OP.
+and every learning edit passing its separate admission gate. A reframe keeps
+LEARNINGS unchanged. Otherwise HALT faulty writes; no eligible row is a
+write-free NO-OP.
