@@ -128,6 +128,12 @@ edit; keep the legitimate stage result and this file unchanged.
   scope and inherited override or sanitize the exact child environment, then
   test an omitted-scope counterexample. Narrow the result claim whenever the
   grader deliberately omits one.
+- **Single-outcome rubrics (low confidence):** In pipeline `20261001T083505Z`,
+  a false HALT with no unique detection met two outcome definitions. See
+  `forge/final-reviews/company-report-cold-conformance-review-review-r02.md`.
+  Consider testing combinations of findings, not just each class in isolation.
+  Count matching classes per valid case; zero exposes a gap, more than one
+  requires precedence or narrower definitions. This is one design review.
 
 ### Separate historical artifact identity from path provenance
 
